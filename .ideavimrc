@@ -1,0 +1,97 @@
+" IntelliJ IDEA 2026.3 / IdeaVim 2.49
+let mapleader = " "
+
+" Editor, search, and clipboard
+set scrolloff=10
+set relativenumber
+set incsearch hlsearch ignorecase smartcase
+set clipboard+=unnamedplus,ideaput
+set visualbell
+
+" IdeaVim extensions
+set matchit
+set surround
+set sneak
+set multiple-cursors
+Plug 'machakann/vim-highlightedyank'
+Plug 'tpope/vim-commentary'
+Plug 'easymotion/vim-easymotion'
+
+" Vim mappings
+noremap Q gq
+inoremap jj <Esc>
+nnoremap <leader><leader> :nohlsearch<CR>
+nnoremap <leader>p "+p
+xnoremap <leader>y "+y
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+
+" s - generate
+map <leader>sg <Action>(Generate)
+map <leader>sv <Action>(IntroduceVariable)
+map <leader>sm <Action>(ExtractMethod)
+map <leader>sc <Action>(IntroduceConstant)
+
+" j - jump
+map <leader>jd <Action>(GotoDeclaration)
+map <leader>ji <Action>(GotoImplementation)
+map <leader>jt <Action>(GotoTest)
+
+" Navigation and search
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fr <Action>(RecentFiles)
+nmap <leader>fe <Action>(ActivateProjectToolWindow)
+nmap <leader>fp <Action>(FindInPath)
+nmap <leader>gr <Action>(ShowUsages)
+nmap <leader>gs <Action>(GotoSuperMethod)
+nmap <leader>si <Action>(SelectIn)
+
+" Code editing and refactoring
+nmap <leader>ca <Action>(ShowIntentionActions)
+nmap <leader>rn <Action>(RenameElement)
+nmap <leader>cf <Action>(ReformatCode)
+map \r <Action>(ReformatCode)
+
+nmap <leader>iv <Action>(IntroduceVariable)
+xmap <leader>iv <Action>(IntroduceVariable)
+nmap <leader>im <Action>(ExtractMethod)
+xmap <leader>im <Action>(ExtractMethod)
+nmap <leader>sw <Action>(SurroundWith)
+xmap <leader>sw <Action>(SurroundWith)
+
+" Debugging
+map <leader>d <Action>(Debug)
+map \b <Action>(ToggleLineBreakpoint)
+
+" Version control
+nmap ]c <Action>(VcsShowNextChangeMarker)
+nmap [c <Action>(VcsShowPrevChangeMarker)
+nmap <leader>gb <Action>(Annotate)
+nmap <leader>gp <Action>(Vcs.UpdateProject)
+
+" Editor tabs
+nmap <M-S-]> <Action>(NextTab)
+nmap <M-S-[> <Action>(PreviousTab)
+nmap <leader>tx <Action>(CloseContent)
+nmap <leader>tA <Action>(CloseAllEditorsButActive)
+nmap <leader>tR <Action>(CloseAllToTheRight)
+nmap <leader>tL <Action>(CloseAllToTheLeft)
+
+" Split navigation
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" All four aliases move the tab to the opposite group.
+nmap <leader>mh <Action>(MoveEditorToOppositeTabGroup)
+nmap <leader>mj <Action>(MoveEditorToOppositeTabGroup)
+nmap <leader>mk <Action>(MoveEditorToOppositeTabGroup)
+nmap <leader>ml <Action>(MoveEditorToOppositeTabGroup)
+nmap <leader>mu <Action>(UnsplitAll)
+
+" Lowercase moves the tab. Uppercase opens it in a new split.
+" nmap <leader>v <Action>(MoveTabRight)
+" nmap <leader>s <Action>(MoveTabDown)
+" nmap <leader>V <Action>(SplitVertically)
+" nmap <leader>S <Action>(SplitHorizontally)
