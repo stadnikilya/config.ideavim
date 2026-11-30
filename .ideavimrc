@@ -1,97 +1,143 @@
-" IntelliJ IDEA 2026.3 / IdeaVim 2.49
-let mapleader = " "
+" .ideavimrc is a configuration file for IdeaVim plugin. It uses
+"   the same commands as the original .vimrc configuration.
+" You can find a list of commands here: https://jb.gg/h38q75
+" Find more examples here: https://jb.gg/share-ideavimrc
 
-" Editor, search, and clipboard
-set scrolloff=10
-set relativenumber
-set incsearch hlsearch ignorecase smartcase
-set clipboard+=unnamedplus,ideaput
-set visualbell
+"" -- Suggested options --
+" Show a few lines of context around the cursor. Note that this makes the
+" text scroll if you mouse-click near the start or end of the window.
+set scrolloff=5
+" Do incremental searching.
+set incsearch
+" Don't use Ex mode, use Q for formatting.
+map Q gq
 
-" IdeaVim extensions
-set matchit
-set surround
-set sneak
-set multiple-cursors
+" --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
+" Highlight copied text
 Plug 'machakann/vim-highlightedyank'
+" Commentary plugin
 Plug 'tpope/vim-commentary'
-Plug 'easymotion/vim-easymotion'
 
-" Vim mappings
-noremap Q gq
-inoremap jj <Esc>
-nnoremap <leader><leader> :nohlsearch<CR>
-nnoremap <leader>p "+p
-xnoremap <leader>y "+y
-nnoremap <C-d> <C-d>zz
-nnoremap <C-u> <C-u>zz
-
-" s - generate
-map <leader>sg <Action>(Generate)
-map <leader>sv <Action>(IntroduceVariable)
-map <leader>sm <Action>(ExtractMethod)
-map <leader>sc <Action>(IntroduceConstant)
-
-" j - jump
-map <leader>jd <Action>(GotoDeclaration)
-map <leader>ji <Action>(GotoImplementation)
-map <leader>jt <Action>(GotoTest)
-
-" Navigation and search
-nmap <leader>ff <Action>(GotoFile)
-nmap <leader>fr <Action>(RecentFiles)
-nmap <leader>fe <Action>(ActivateProjectToolWindow)
-nmap <leader>fp <Action>(FindInPath)
-nmap <leader>gr <Action>(ShowUsages)
-nmap <leader>gs <Action>(GotoSuperMethod)
-nmap <leader>si <Action>(SelectIn)
-
-" Code editing and refactoring
-nmap <leader>ca <Action>(ShowIntentionActions)
-nmap <leader>rn <Action>(RenameElement)
-nmap <leader>cf <Action>(ReformatCode)
+"" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
+"" Map \r to the Reformat Code action
 map \r <Action>(ReformatCode)
-
-nmap <leader>iv <Action>(IntroduceVariable)
-xmap <leader>iv <Action>(IntroduceVariable)
-nmap <leader>im <Action>(ExtractMethod)
-xmap <leader>im <Action>(ExtractMethod)
-nmap <leader>sw <Action>(SurroundWith)
-xmap <leader>sw <Action>(SurroundWith)
-
-" Debugging
+"" Map <leader>d to start debug
 map <leader>d <Action>(Debug)
+"" Map \b to toggle the breakpoint on the current line
 map \b <Action>(ToggleLineBreakpoint)
 
-" Version control
+let mapleader = " "
+
+set matchit
+set relativenumber
+set ignorecase
+set smartcase
+set hlsearch
+set clipboard+=unnamedplus
+set clipboard+=ideaput
+" Enable the emulated vim-surround plugin
+set surround
+" Enable the emulated vim-sneak plugin
+set sneak
+set visualbell
+
+nnoremap <Leader><Leader> :noh<CR> 
+imap jj <ESC>
+nnoremap <leader>p "+p
+vnoremap <leader>y "+y
+
+" Jump to next/previous VCS change
 nmap ]c <Action>(VcsShowNextChangeMarker)
 nmap [c <Action>(VcsShowPrevChangeMarker)
-nmap <leader>gb <Action>(Annotate)
-nmap <leader>gp <Action>(Vcs.UpdateProject)
 
-" Editor tabs
-nmap <M-S-]> <Action>(NextTab)
-nmap <M-S-[> <Action>(PreviousTab)
-nmap <leader>tx <Action>(CloseContent)
-nmap <leader>tA <Action>(CloseAllEditorsButActive)
-nmap <leader>tR <Action>(CloseAllToTheRight)
-nmap <leader>tL <Action>(CloseAllToTheLeft)
+" Close current tab
+nnoremap <leader>tx :action CloseContent<CR>
+" Close all tabs except current
+nnoremap <leader>tA :action CloseAllEditorsButActive<CR>
+" Close Tabs to the right
+nnoremap <leader>tR :action CloseAllToTheRight<CR>
+" Close Tabs to the left
+nnoremap <leader>tL :action CloseAllToTheLeft<CR>
 
-" Split navigation
+" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Project Navigation ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+nnoremap <M-S-]> :action NextTab<CR>
+nnoremap <M-S-[> :action PreviousTab<CR>
+" Go to file
+nnoremap <leader>ff :action GotoFile<CR>
+" Recent files
+nnoremap <leader>fr :action RecentFiles<CR>
+" Project tool window
+nnoremap <leader>e :action ActivateProjectToolWindow<CR>
+" Find in path
+nnoremap <leader>fp :action FindInPath<CR>
+" Show usages
+nnoremap <leader>gr :action ShowUsages<CR>
+" Show super method
+nnoremap <leader>gs :action GotoSuperMethod<CR>
+
+nnoremap <leader>si :action SelectIn<CR>
+
+nnoremap ]] :action MethodDown<CR>
+nnoremap [[ :action MethodUp<CR>
+
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Code Editing ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+" Show context actions
+nnoremap <leader>ca :action ShowIntentionActions<CR>
+" Rename element:
+nnoremap <leader>rn :action RenameElement<CR>
+" Reformat code:
+nnoremap <leader>cf :action ReformatCode<CR>
+
+" Introduce variable
+vnoremap <leader>iv :action IntroduceVariable<CR>
+nnoremap <leader>iv :action IntroduceVariable<CR>
+
+" Extract method
+vnoremap <leader>im :action ExtractMethod<CR>
+nnoremap <leader>im :action ExtractMethod<CR>
+
+" Enable the built-in multiple cursors extension
+set multiple-cursors
+
+" Map shortcuts to select words, skip, or undo selections
+nmap <C-n> <Plug>NextWholeOccurrence
+xmap <C-n> <Plug>NextWholeOccurrence
+nmap g<C-n> <Plug>NextOccurrence
+xmap g<C-n> <Plug>NextOccurrence
+xmap <C-x> <Plug>SkipOccurrence
+xmap <C-p> <Plug>RemoveOccurrence
+
+" Surround with code
+vnoremap <leader>sw :action SurroundWith<CR>
+nnoremap <leader>sw :action SurroundWith<CR>
+
+" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Git Operations ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+" Git blame:
+nnoremap <leader>gb :action Annotate<CR>
+" git pull
+nnoremap <leader>gp :action Vcs.UpdateProject<CR>
+
+" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Tabs manipulation ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+" Navigate Between Splits
 nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
 
-" All four aliases move the tab to the opposite group.
+" Move current tab to the right/left split group
 nmap <leader>mh <Action>(MoveEditorToOppositeTabGroup)
 nmap <leader>mj <Action>(MoveEditorToOppositeTabGroup)
 nmap <leader>mk <Action>(MoveEditorToOppositeTabGroup)
 nmap <leader>ml <Action>(MoveEditorToOppositeTabGroup)
+" Un-split a tab (Merge all tab groups back together)
 nmap <leader>mu <Action>(UnsplitAll)
-
-" Lowercase moves the tab. Uppercase opens it in a new split.
-" nmap <leader>v <Action>(MoveTabRight)
-" nmap <leader>s <Action>(MoveTabDown)
-" nmap <leader>V <Action>(SplitVertically)
-" nmap <leader>S <Action>(SplitHorizontally)
+" Split Vertically AND Move Right Instantly
+nmap <Leader>v <Action>(MoveTabRight)
+" Split Horizontally (Down) AND Move Down Instantly
+nmap <Leader>s <Action>(MoveTabDown)
+" Split Vertically
+nmap <Leader>V <Action>(SplitVertically)
+" Split SplitHorizontally
+nmap <Leader>S <Action>(SplitHorizontally)
